@@ -130,6 +130,9 @@ def sanitize_body(body: Dict[str, Any], config: Dict[str, Any]) -> Dict[str, Any
     if model:
         cleaned["model"] = model
 
+    if cleaned.get("tools"):
+        cleaned["reasoning_effort"] = "none"
+
     return cleaned
 
 
